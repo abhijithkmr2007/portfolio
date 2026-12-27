@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhijith Krishnaraj Menon | Integrated MSc CS (AI &amp; ML)</title>
+  <meta name="description" content="Personal portfolio of Abhijith Krishnaraj Menon, an Integrated MSc Computer Science (AI & ML) student at Bharata Mata College, Thrikkakara." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#F8FAFC',
+            surface: '#FFFFFF',
+            ink: '#0F172A',
+            body: '#334155',
+            muted: '#64748B',
+            line: '#E2E8F0',
+            accent: {
+              DEFAULT: '#0F766E',
+              hover: '#115E59',
+              soft: '#F0FDFA',
+              tint: '#CCFBF1',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base typography & smooth rendering */
+    html, body {
+      background-color: #F8FAFC;
+      color: #334155;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
+    }
+
+    /* Subtle hover elevation for cards */
+    .calm-card {
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .calm-card:hover {
+      transform: translateY(-2px);
+      border-color: #CBD5E1;
+      box-shadow: 0 10px 25px -15px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Active nav link underline indicator */
+    .nav-link {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 1.5px;
+      background-color: #0F766E;
+      transition: width 0.22s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+    .nav-link.active {
+      color: #0F766E;
+    }
+
+    /* Section spacing helper */
+    .section-pad {
+      padding-top: 4.75rem;
+      padding-bottom: 4.75rem;
+    }
+    @media (min-width: 768px) {
+      .section-pad {
+        padding-top: 5.5rem;
+        padding-bottom: 5.5rem;
+      }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-body selection:bg-accent-tint selection:text-ink">
+
+  <!-- ===================== STICKY NAVIGATION ===================== -->
+  <header class="sticky top-0 z-50 bg-canvas/90 backdrop-blur-md border-b border-line">
+    <nav class="max-w-[1050px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between" aria-label="Main Navigation">
+      <!-- Logo / Brand -->
+      <a href="#home" class="text-ink font-semibold text-base sm:text-lg tracking-tight hover:text-accent transition-colors">
+        Abhijith<span class="text-accent">.</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
+        <a href="#home" class="nav-link hover:text-ink">Home</a>
+        <a href="#about" class="nav-link hover:text-ink">About</a>
+        <a href="#experience" class="nav-link hover:text-ink">Experience</a>
+        <a href="#projects" class="nav-link hover:text-ink">Projects</a>
+        <a href="#skills" class="nav-link hover:text-ink">Skills &amp; Services</a>
+        <a href="#contact" class="nav-link hover:text-ink">Contact</a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button
+        id="menu-toggle"
+        type="button"
+        class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-ink hover:bg-line/60 focus:outline-none focus:ring-2 focus:ring-accent/40 transition-colors"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg id="icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="md:hidden hidden border-t border-line bg-surface">
+      <div class="max-w-[1050px] mx-auto px-5 py-3 flex flex-col gap-1 text-sm font-medium text-body">
+        <a href="#home" class="mobile-link py-2.5 px-3 rounded-lg hover:bg-accent-soft hover:text-accent transition-colors">Home</a>
+        <a href="#about" class="mobile-link py-2.5 px-3 rounded-lg hover:bg-accent-soft hover:text-accent transition-colors">About</a>
+        <a href="#experience" class="mobile-link py-2.5 px-3 rounded-lg hover:bg-accent-soft hover:text-accent transition-colors">Experience</a>
+        <a href="#projects" class="mobile-link py-2.5 px-3 rounded-lg hover:bg-accent-soft hover:text-accent transition-colors">Projects</a>
+        <a href="#skills" class="mobile-link py-2.5 px-3 rounded-lg hover:bg-accent-soft hover:text-accent transition-colors">Skills &amp; Services</a>
+        <a href="#contact" class="mobile-link py-2.5 px-3 rounded-lg hover:bg-accent-soft hover:text-accent transition-colors">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1050px] mx-auto px-5 sm:px-8">
+
+    <!-- ===================== HERO / HOME SECTION ===================== -->
+    <section id="home" class="pt-14 pb-16 md:pt-24 md:pb-24 border-b border-line">
+      <div class="flex flex-col-reverse md:flex-row items-start md:items-center justify-between gap-10 md:gap-14">
+
+        <!-- Left Text Column -->
+        <div class="flex-1 max-w-2xl">
+          <p class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-accent bg-accent-soft border border-accent-tint px-3 py-1 rounded-full mb-5">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+            Integrated MSc CS (AI &amp; ML) &middot; Bharata Mata College, Thrikkakara
+          </p>
+
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-ink tracking-tight leading-[1.15] mb-5">
+            Abhijith Krishnaraj Menon
+          </h1>
+
+          <p class="text-base sm:text-lg text-muted leading-relaxed max-w-xl mb-8">
+            Focused on building practical, real-life digital tools and smart everyday automations.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center gap-3.5">
+            <a
+              href="#projects"
+              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-accent hover:bg-accent-hover text-white text-sm font-medium transition-colors"
+            >
+              View Projects
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <a
+              href="#contact"
+              class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-surface border border-line hover:border-slate-300 text-ink text-sm font-medium transition-colors"
+            >
+              Get in Touch
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Profile Photo Column -->
+        <div class="relative shrink-0 self-start md:self-center">
+          <!-- Subtle offset framing border -->
+          <div class="absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-2xl border border-accent/25 bg-accent-soft/60 -z-10" aria-hidden="true"></div>
+          <div class="w-36 h-36 sm:w-48 sm:h-48 md:w-56 md:h-56 rounded-2xl overflow-hidden border border-line bg-surface flex items-center justify-center">
+            <!-- Swap assets/profile.jpg with your real headshot; AM monogram renders gracefully if missing -->
+            <img
+              id="profile-img"
+              src="assets/profile.jpg"
+              alt="Abhijith Krishnaraj Menon"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; document.getElementById('profile-fallback').style.display='flex';"
+            />
+            <div
+              id="profile-fallback"
+              class="hidden w-full h-full flex-col items-center justify-center bg-accent-soft text-accent select-none"
+              aria-label="Monogram avatar for Abhijith Krishnaraj Menon"
+            >
+              <span class="text-4xl sm:text-5xl font-bold tracking-tight">AM</span>
+              <span class="text-[11px] font-medium uppercase tracking-widest text-muted mt-1.5">Portfolio</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ME SECTION ===================== -->
+    <section id="about" class="section-pad border-b border-line">
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-widest text-accent mb-2">About</p>
+        <h2 class="text-2xl sm:text-3xl font-semibold text-ink tracking-tight mb-6">
+          About Me
+        </h2>
+        <p class="text-base sm:text-[17px] text-body leading-[1.75]">
+          I'm an Integrated MSc Computer Science (AI &amp; ML) student who enjoys building digital tools that are genuinely useful in real life. Right now, I'm getting comfortable with C, web development, and Git/GitHub—and I love finding small ways to automate everyday tasks. Still early in my journey, always curious, and picking up something new with every project.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== EDUCATION SECTION ===================== -->
+    <section id="education" class="section-pad border-b border-line">
+      <p class="text-xs font-semibold uppercase tracking-widest text-accent mb-2">Academics</p>
+      <h2 class="text-2xl sm:text-3xl font-semibold text-ink tracking-tight mb-8">
+        Education
+      </h2>
+
+      <!-- Clean vertical timeline -->
+      <div class="relative border-l border-line ml-2.5 pl-7 space-y-8 max-w-2xl">
+        <!-- Item 1 -->
+        <div class="relative">
+          <span class="absolute -left-[33px] top-1.5 w-2.5 h-2.5 rounded-full bg-accent ring-4 ring-canvas"></span>
+          <div class="bg-surface border border-line rounded-xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <h3 class="text-base sm:text-lg font-semibold text-ink">
+                Integrated MSc in Computer Science (AI &amp; ML) — UG + PG
+              </h3>
+              <span class="text-xs font-medium text-accent bg-accent-soft border border-accent-tint px-2.5 py-0.5 rounded-full">
+                Expected 2031
+              </span>
+            </div>
+            <p class="text-sm sm:text-[15px] text-muted">
+              Bharata Mata College, Thrikkakara &middot; Currently pursuing
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="relative">
+          <span class="absolute -left-[33px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-300 ring-4 ring-canvas"></span>
+          <div class="bg-surface border border-line rounded-xl p-5 sm:p-6">
+            <h3 class="text-base sm:text-lg font-semibold text-ink mb-1">
+              Higher Secondary Education
+            </h3>
+            <p class="text-sm sm:text-[15px] text-muted">
+              Vidyadhiraja Vidya Bhavan HSS, Aluva
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="relative">
+          <span class="absolute -left-[33px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-300 ring-4 ring-canvas"></span>
+          <div class="bg-surface border border-line rounded-xl p-5 sm:p-6">
+            <h3 class="text-base sm:text-lg font-semibold text-ink mb-1">
+              High School
+            </h3>
+            <p class="text-sm sm:text-[15px] text-muted">
+              Little Flower High School, Panaikulam
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EXPERIENCE & LEADERSHIP SECTION ===================== -->
+    <section id="experience" class="section-pad border-b border-line">
+      <div class="max-w-2xl mb-8">
+        <p class="text-xs font-semibold uppercase tracking-widest text-accent mb-2">Involvement</p>
+        <h2 class="text-2xl sm:text-3xl font-semibold text-ink tracking-tight mb-3">
+          Experience, Leadership &amp; Volunteering
+        </h2>
+        <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
+          No formal corporate work experience yet — actively building leadership, teamwork, and documentation skills through campus and community roles.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Role 1 -->
+        <div class="calm-card bg-surface border border-line rounded-xl p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <h3 class="text-base font-semibold text-ink">Media and Documentation Lead</h3>
+            <span class="shrink-0 text-xs font-medium text-accent bg-accent-soft border border-accent-tint px-2.5 py-0.5 rounded-full">Current</span>
+          </div>
+          <p class="text-sm text-muted">GDGoC (Google Developer Groups on Campus)</p>
+        </div>
+
+        <!-- Role 2 -->
+        <div class="calm-card bg-surface border border-line rounded-xl p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <h3 class="text-base font-semibold text-ink">Cadet</h3>
+            <span class="shrink-0 text-xs font-medium text-accent bg-accent-soft border border-accent-tint px-2.5 py-0.5 rounded-full">Current</span>
+          </div>
+          <p class="text-sm text-muted">National Cadet Corps (NCC)</p>
+        </div>
+
+        <!-- Role 3 -->
+        <div class="calm-card bg-surface border border-line rounded-xl p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <h3 class="text-base font-semibold text-ink">Volunteer</h3>
+            <span class="shrink-0 text-xs font-medium text-muted bg-canvas border border-line px-2.5 py-0.5 rounded-full">2 years</span>
+          </div>
+          <p class="text-sm text-muted">National Service Scheme (NSS) &middot; Higher Secondary</p>
+        </div>
+
+        <!-- Role 4 -->
+        <div class="calm-card bg-surface border border-line rounded-xl p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <h3 class="text-base font-semibold text-ink">Scout</h3>
+            <span class="shrink-0 text-xs font-medium text-muted bg-canvas border border-line px-2.5 py-0.5 rounded-full">3.5+ years</span>
+          </div>
+          <p class="text-sm text-muted">Bharat Scouts and Guides &middot; High School — consistent long-term community service</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROJECTS SECTION ===================== -->
+    <section id="projects" class="section-pad border-b border-line">
+      <div class="mb-8">
+        <p class="text-xs font-semibold uppercase tracking-widest text-accent mb-2">Selected Work</p>
+        <h2 class="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
+          Projects
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Project 1 -->
+        <article class="calm-card bg-surface border border-line rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <span class="text-xs font-medium text-accent bg-accent-soft border border-accent-tint px-2.5 py-0.5 rounded-full">
+                Live Prototype
+              </span>
+              <a
+                href="https://abhijithkmr2007.github.io/Re-Love/relove.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-muted hover:text-accent transition-colors"
+                aria-label="Open Re-Love Website live prototype"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7m0 0v7m0-7L10 14M5 7H4a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-1" />
+                </svg>
+              </a>
+            </div>
+            <h3 class="text-lg sm:text-xl font-semibold text-ink mb-2.5">
+              Re-Love Website
+            </h3>
+            <p class="text-sm sm:text-[15px] text-body leading-relaxed mb-5">
+              A prototype website built for Re-Love, a campus initiative led by Ernakulam District Collector Priyanka G at Bharata Mata College. Currently being updated with new features to support the initiative.
+            </p>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="text-xs font-medium text-body bg-canvas border border-line px-2.5 py-1 rounded-md">HTML</span>
+              <span class="text-xs font-medium text-body bg-canvas border border-line px-2.5 py-1 rounded-md">CSS</span>
+              <span class="text-xs font-medium text-body bg-canvas border border-line px-2.5 py-1 rounded-md">GitHub Pages</span>
+              <span class="text-xs font-medium text-body bg-canvas border border-line px-2.5 py-1 rounded-md">AI-Assisted Development</span>
+            </div>
+            <a
+              href="https://abhijithkmr2007.github.io/Re-Love/relove.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover transition-colors"
+            >
+              Visit Live Prototype
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="calm-card bg-surface border border-line rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <span class="text-xs font-medium text-accent bg-accent-soft border border-accent-tint px-2.5 py-0.5 rounded-full">
+                Workflow Automation
+              </span>
+              <a
+                href="https://lnkd.in/p/g86imNBy"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-muted hover:text-accent transition-colors"
+                aria-label="Open Classroom Notes Automation post"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7m0 0v7m0-7L10 14M5 7H4a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-1" />
+                </svg>
+              </a>
+            </div>
+            <h3 class="text-lg sm:text-xl font-semibold text-ink mb-2.5">
+              Classroom Notes Automation (Gmail to Smartboard)
+            </h3>
+            <p class="text-sm sm:text-[15px] text-body leading-relaxed mb-5">
+              An automated classroom workflow that captures incoming note attachments from Gmail and routes them through Make.com and Google Drive directly into a classroom smartboard's local storage using FolderSync.
+            </p>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="text-xs font-medium text-body bg-canvas border border-line px-2.5 py-1 rounded-md">Make.com</span>
+              <span class="text-xs font-medium text-body bg-canvas border border-line px-2.5 py-1 rounded-md">Google Drive</span>
+              <span class="text-xs font-medium text-body bg-canvas border border-line px-2.5 py-1 rounded-md">FolderSync</span>
+              <span class="text-xs font-medium text-body bg-canvas border border-line px-2.5 py-1 rounded-md">Automation</span>
+            </div>
+            <a
+              href="https://lnkd.in/p/g86imNBy"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover transition-colors"
+            >
+              Read Project Post
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== SKILLS & SERVICES SECTION ===================== -->
+    <section id="skills" class="section-pad border-b border-line">
+      <!-- Skills Subsection -->
+      <div class="mb-14">
+        <p class="text-xs font-semibold uppercase tracking-widest text-accent mb-2">Toolkit</p>
+        <h2 class="text-2xl sm:text-3xl font-semibold text-ink tracking-tight mb-2.5">
+          Skills &amp; Tools
+        </h2>
+        <p class="text-sm sm:text-[15px] text-muted mb-7">
+          Foundational skills actively being learned and practiced — no arbitrary percentage bars.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Group 1 -->
+          <div class="bg-surface border border-line rounded-xl p-5 sm:p-6">
+            <h3 class="text-sm font-semibold text-ink mb-4">Languages &amp; Core</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs font-medium text-body bg-canvas border border-line px-3 py-1.5 rounded-full">C</span>
+              <span class="text-xs font-medium text-body bg-canvas border border-line px-3 py-1.5 rounded-full">C++</span>
+              <span class="text-xs font-medium text-body bg-canvas border border-line px-3 py-1.5 rounded-full">Python</span>
+              <span class="text-xs font-medium text-body bg-canvas border border-line px-3 py-1.5 rounded-full">HTML</span>
+              <span class="text-xs font-medium text-body bg-canvas border border-line px-3 py-1.5 rounded-full">DBMS</span>
+            </div>
+          </div>
+
+          <!-- Group 2 -->
+          <div class="bg-surface border border-line rounded-xl p-5 sm:p-6">
+            <h3 class="text-sm font-semibold text-ink mb-4">Tools &amp; Workflow</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs font-medium text-body bg-canvas border border-line px-3 py-1.5 rounded-full">VS Code</span>
+              <span class="text-xs font-medium text-body bg-canvas border border-line px-3 py-1.5 rounded-full">GitHub</span>
+              <span class="text-xs font-medium text-body bg-canvas border border-line px-3 py-1.5 rounded-full">Make.com</span>
+              <span class="text-xs font-medium text-body bg-canvas border border-line px-3 py-1.5 rounded-full">Google Drive</span>
+              <span class="text-xs font-medium text-body bg-canvas border border-line px-3 py-1.5 rounded-full">FolderSync</span>
+            </div>
+          </div>
+
+          <!-- Group 3 -->
+          <div class="bg-surface border border-line rounded-xl p-5 sm:p-6">
+            <h3 class="text-sm font-semibold text-ink mb-4">Modern Workflow</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs font-medium text-accent bg-accent-soft border border-accent-tint px-3 py-1.5 rounded-full">Vibe Coding</span>
+              <span class="text-xs font-medium text-accent bg-accent-soft border border-accent-tint px-3 py-1.5 rounded-full">AI-Assisted Development</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services Subsection -->
+      <div>
+        <h3 class="text-xl sm:text-2xl font-semibold text-ink tracking-tight mb-2.5">
+          What I Can Help With
+        </h3>
+        <p class="text-sm sm:text-[15px] text-muted max-w-2xl mb-7">
+          Beginner, AI-assisted student builds suited for classmates, clubs, and small campus initiatives.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+          <div class="calm-card bg-surface border border-line rounded-xl p-5 sm:p-6">
+            <h4 class="text-base font-semibold text-ink mb-1.5">Simple Portfolio &amp; Landing Pages</h4>
+            <p class="text-sm text-muted leading-relaxed">
+              Clean, responsive HTML/CSS sites built with AI-assisted workflows.
+            </p>
+          </div>
+
+          <div class="calm-card bg-surface border border-line rounded-xl p-5 sm:p-6">
+            <h4 class="text-base font-semibold text-ink mb-1.5">Basic UI/UX Layouts &amp; Prototyping</h4>
+            <p class="text-sm text-muted leading-relaxed">
+              Straightforward, readable page layouts focused on usability.
+            </p>
+          </div>
+
+          <div class="calm-card bg-surface border border-line rounded-xl p-5 sm:p-6">
+            <h4 class="text-base font-semibold text-ink mb-1.5">Everyday Workflow Automation</h4>
+            <p class="text-sm text-muted leading-relaxed">
+              Simple no-code automations using Make.com, Google Drive, and similar tools.
+            </p>
+          </div>
+
+          <div class="calm-card bg-surface border border-line rounded-xl p-5 sm:p-6">
+            <h4 class="text-base font-semibold text-ink mb-1.5">Media &amp; Documentation</h4>
+            <p class="text-sm text-muted leading-relaxed">
+              Event coverage, clean project documentation, and write-ups (drawing on GDGoC experience).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT SECTION ===================== -->
+    <section id="contact" class="section-pad">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-widest text-accent mb-2">Contact</p>
+        <h2 class="text-2xl sm:text-3xl font-semibold text-ink tracking-tight mb-4">
+          Let's Connect
+        </h2>
+        <p class="text-base text-muted leading-relaxed mb-7">
+          Always happy to say hello, collaborate on beginner projects, or chat about any of the builds here. Feel free to reach out on whichever platform works best for you.
+        </p>
+
+        <!-- One-click link pills -->
+        <div class="flex flex-wrap gap-3">
+          <!-- Email -->
+          <a
+            href="mailto:your.email@example.com"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-accent hover:bg-accent-hover text-white text-sm font-medium transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            Email
+          </a>
+
+          <!-- GitHub -->
+          <a
+            href="https://github.com/abhijithkmr2007"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface border border-line hover:border-slate-300 text-ink text-sm font-medium transition-colors"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-1.93c-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.27-1.69-1.27-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.97 10.97 0 015.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .3.21.67.79.55A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/>
+            </svg>
+            GitHub
+          </a>
+
+          <!-- LinkedIn -->
+          <a
+            href="#linkedin"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface border border-line hover:border-slate-300 text-ink text-sm font-medium transition-colors"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M4.98 3.5a2.5 2.5 0 11-.01 5.01 2.5 2.5 0 01.01-5.01zM3 9h4v12H3V9zm7 0h3.8v1.64h.05c.53-1 1.82-2.05 3.75-2.05 4.01 0 4.75 2.64 4.75 6.07V21h-4v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96V21h-4V9z"/>
+            </svg>
+            LinkedIn
+          </a>
+
+          <!-- Instagram -->
+          <a
+            href="#instagram"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface border border-line hover:border-slate-300 text-ink text-sm font-medium transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+            </svg>
+            Instagram
+          </a>
+
+          <!-- X (Twitter) -->
+          <a
+            href="#x"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface border border-line hover:border-slate-300 text-ink text-sm font-medium transition-colors"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+            X
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="border-t border-line bg-surface/60">
+    <div class="max-w-[1050px] mx-auto px-5 sm:px-8 py-8 text-center">
+      <p class="text-xs sm:text-sm text-muted">
+        &copy; 2026 Abhijith Krishnaraj Menon. Built with curiosity and AI-assisted development.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================== INTERACTION SCRIPT ===================== -->
+  <script>
+    // Mobile navigation toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function setMenuState(isOpen) {
+      mobileMenu.classList.toggle('hidden', !isOpen);
+      iconOpen.classList.toggle('hidden', isOpen);
+      iconClose.classList.toggle('hidden', !isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    menuToggle.addEventListener('click', () => {
+      const isCurrentlyOpen = !mobileMenu.classList.contains('hidden');
+      setMenuState(!isCurrentlyOpen);
+    });
+
+    mobileLinks.forEach((link) => {
+      link.addEventListener('click', () => setMenuState(false));
+    });
+
+    // Subtle scroll-spy for desktop active navigation link
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('main section[id]');
+
+    function updateActiveLink() {
+      let currentId = 'home';
+      const scrollPos = window.scrollY + 120;
+
+      sections.forEach((sec) => {
+        if (sec.offsetTop <= scrollPos) {
+          currentId = sec.getAttribute('id');
+        }
+      });
+
+      // Map "education" to keep "About" highlighted neatly
+      if (currentId === 'education') currentId = 'about';
+
+      navLinks.forEach((link) => {
+        const href = link.getAttribute('href').replace('#', '');
+        link.classList.toggle('active', href === currentId);
+      });
+    }
+
+    window.addEventListener('scroll', updateActiveLink, { passive: true });
+    window.addEventListener('load', updateActiveLink);
+  </script>
+</body>
+</html>
